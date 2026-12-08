@@ -1,7 +1,9 @@
-# Bitcoin Pulse Board
-Static single-page BTC dashboard: multi-source prices, an up/down call every 15 minutes, play-money bets and a prediction log.
-For fun only — not financial advice, play money only. No ads, no sign-in, no data collection; everything is stored in your browser's localStorage.
-Chart.js (MIT) is vendored as `chart.umd.min.js`.
+# Bitcoin Pulse Board 2
 
-## Pulse Board 2
-A separate, standalone copy of the board with the "callers v2" features (six callers incl. Flippy, confidence, short/phase memory, Grokky Archive, tallies, crowd layer, volatility gate; see `docs/callers-v2.md`). It was copied from `callers-v2` (f7b8c64) of the first board. Every browser-storage key uses the `pulseboard2.` prefix, so its scores, caller memory and archive are completely separate from the first board even though both live on the same github.io origin. Read-only Kalshi relay and the Ask AI Worker are shared with the first board.
+The board now lives behind a request-and-approve access gate (Cloudflare Worker `pulse-gate`):
+https://pulse-gate.rydawg2026.workers.dev/board-2/
+
+This GitHub Pages URL only forwards visitors there. Visitors must be approved by the owner, per device and per board.
+
+The last directly-served version of the board is tagged `pre-access-gate` (revert with `git revert` of the gate commit).
+`indicators.js`, `news.js`, `badges.js` and `callers.js` stay here because `engine/build.py` bundles them into the pulse2-engine Worker.
